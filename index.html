@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はなきん旅行in BALI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fefcf7;
+      --ink: #17313b;
+      --sub: #4e6b73;
+      --accent: #f97316;
+      --accent-soft: #ffd7a8;
+      --ocean: #0077b6;
+      --mint: #96d8c8;
+      --card: rgba(255, 255, 255, 0.82);
+      --line: rgba(23, 49, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% -10%, #ffd89c 0, transparent 35%),
+        radial-gradient(circle at 100% 0%, #89d5ff 0, transparent 30%),
+        linear-gradient(180deg, #fff9ef 0%, #f8fffd 100%);
+      line-height: 1.6;
+    }
+
+    .hero {
+      min-height: 58vh;
+      padding: 56px 20px 0px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -120px -120px auto;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, rgba(0, 119, 182, 0.26), rgba(150, 216, 200, 0.28));
+      filter: blur(1px);
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--sub);
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(48px, 8vw, 92px);
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: var(--sub);
+      font-size: clamp(15px, 2.2vw, 19px);
+    }
+
+    .quick-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pill strong {
+      display: block;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    section {
+      padding: 18px 0 40px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      margin: 20px 0 14px;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 7px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      animation: slideUp 0.8s ease both;
+    }
+
+    .timeline-item:nth-child(2) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.3s; }
+
+    .timeline-date {
+      font-weight: 700;
+      color: var(--ocean);
+      font-size: 14px;
+    }
+
+    .timeline-title {
+      margin: 2px 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      animation: fadeIn 0.9s ease both;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    .meta {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    .meta li {
+      margin-bottom: 4px;
+    }
+
+    .map-wrap {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 340px;
+      background: #d8eff8;
+    }
+
+    iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+    }
+
+    .activities {
+      display: grid;
+      gap: 10px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .activities li {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .notice {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">BALI TRIP PLAN 2026</span>
+      <h1>はなきん旅行 in BALI</h1>
+      <p class="lead">
+        ホテルの場所や遊ぶエリアの土地感と予約必須なやつの日程感を頭に入れておいてほしく共有する
+      </p>
+      <div class="quick-grid">
+        <div class="pill"><strong>旅程</strong>5日間 / 4泊</div>
+        <div class="pill"><strong>9/18-9/19</strong>Alaya Dedaun Kuta</div>
+        <div class="pill"><strong>9/20-9/21</strong>ヌサドゥアのエリア</div>
+        <div class="pill"><strong>メイン予定</strong>ウブド + 海アクティビティ</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Day by Day</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">9/18</div>
+          <div class="timeline-title">到着 & クタ滞在スタート</div>
+          <div>Alaya Dedaun Kutaにチェックイン。周辺散策・ディナー・ビーチクラブ</div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">9/19</div>
+          <div class="timeline-title">ウブド日帰り    ★事前予約モノ</div>
+          <div>朝に移動してウブド観光。ブランコ体験やカフェなど。9/20からのホテルからは遠いので行くならこのタイミング</div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">9/20</div>
+          <div class="timeline-title">ホテル移動・なにも予定なし</div>
+          <div>散策しながらヌサドゥアホテルへ。ROCK Barというところに行きたい</div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">9/21</div>
+          <div class="timeline-title"> 海アクティビティ   ★事前予約モノ</div>
+          <div>マリンスポーツ（例: シュノーケル、ジェットスキーなど）</div>
+        </article>           
+        <article class="timeline-item">
+          <div class="timeline-date">9/22</div>
+          <div class="timeline-title">出発日</div>
+          <div>ヌサドゥアホテルをチェックアウト後、空港へ移動</div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hotel 1 | Alaya Dedaun Kuta（9/18-9/19）</h2>
+      <div class="grid-2">
+        <article class="card">
+          <img src="./one-bedroom-pool-villa.jpg" alt="バリのヴィラリゾートのイメージ写真" />
+          <div class="card-body">
+            <strong>宿泊メモ</strong>
+            <ul class="meta">
+              <li>住所: Kutaエリア（空港から比較的近い）</li>
+              <li>チェックイン: 15:00</li>
+              <li>チェックアウト: 12:00</li>
+              <li>クタビーチ・買い物エリアへのアクセスが良い</li>
+            </ul>
+           
+          </div>
+        </article>
+        <div class="map-wrap">
+          <iframe
+            title="Alaya Dedaun Kuta map"
+            src="https://www.google.com/maps?q=Alaya%20Dedaun%20Kuta%20Bali&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>9/19 Ubud Plan</h2>
+      <div class="grid-2">
+        <article class="card">
+          <img src="./500x_11851718.jpg" alt="ウブドの自然のイメージ写真" />
+          <div class="card-body">
+            <strong>ウブドでできること</strong>
+            <ul class="activities">
+              <li><strong>バリスイング</strong>: ジャングル上の大きなブランコ体験（写真映え）。</li>
+              <li><strong>ライステラス</strong>: テガララン周辺で棚田散策。</li>
+              <li><strong>モンキーフォレスト</strong>: ウブド中心地の人気スポット。</li>
+              <li><strong>スパ・カフェ</strong>: 休憩しながらゆったり過ごす。</li>
+            </ul>
+            <p class="notice">※画像のランプヤン寺院はさらに遠いので要検討。でも行きたい</p>
+          </div>
+        </article>
+        <div class="map-wrap">
+          <iframe
+            title="Ubud map"
+            src="https://www.google.com/maps?q=Ubud%20Bali&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 14px;">
+        <div class="map-wrap">
+          <iframe
+            title="Bali Swing map"
+            src="https://www.google.com/maps?q=Bali%20Swing%20Jl.%20Raya%20Sidan%20Bali&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <article class="card">
+          <img src="./dkbaorrkbjj43n4yyunv.jpg" alt="バリスイングのイメージ写真" />
+          <div class="card-body">
+            <strong>ブランコ体験メモ</strong>
+            <ul class="meta">
+              <li>場所: Bali Swing（ウブド東側エリア）</li>
+              <li>服装: 動きやすい服 + サンダルよりスニーカー推奨</li>
+              <li>持ち物: 水、日焼け止め、スマホ防水対策</li>
+              <li>写真撮影待ちで時間がかかることがあるので余裕を持つ</li>
+            </ul>
+             <p class="notice">※画像の全てウブドなのか不明</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>9/20 Sea Activity + Hotel 2</h2>
+      <div class="grid-2">
+        <article class="card">
+          <img src="./marine-top.jpg" alt="海アクティビティのイメージ写真" />
+          <div class="card-body">
+            <strong>海アクティビティ案（9/20）</strong>
+            <ul class="activities">
+              <li>ジェットスキー / バナナボート / パラセーリング</li>
+              <li>シュノーケリング or ダイビング体験</li>
+              <li>場所候補: Tanjung Benoa（マリンスポーツが集まるエリア）</li>
+            </ul>
+          </div>
+        </article>
+        <div class="map-wrap">
+          <iframe
+            title="Tanjung Benoa water sports map"
+            src="https://www.google.com/maps?q=Tanjung%20Benoa%20Water%20Sports%20Bali&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 14px;">
+        <article class="card">
+          <img src="./05cb9f_df1f7fc2d3024b94a27372d552985fab~mv2.jpg" alt="ヌサドゥアのリゾートのイメージ写真" />
+          <div class="card-body">
+            <strong>ヌサドゥアのエリアに2泊（9/20-9/21）</strong>
+            <ul class="meta">
+              <li>エリア: Nusa Dua</li>
+              <li>チェックイン: 15:00</li>
+              <li>チェックアウト: 12:00</li>
+              <li>ビーチアクセスとリゾート滞在向き</li>
+            </ul>
+            <p class="notice">※ホテルはTBA</p>
+            
+          </div>
+        </article>
+        <div class="map-wrap">
+          <iframe
+            title="Grand Hyatt Bali map"
+            src="https://www.google.com/maps?q=Grand%20Hyatt%20Bali%20Nusa%20Dua&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>事前にやらなきゃいけないこと</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <strong>準備チェックリスト</strong>
+            <ul class="activities">
+              <li>ビザ申請 / 入国申請</li>
+              <li>トランジット先での入国申請必要か確認</li>
+              <li>保険加入</li>
+              <li>アクティビティ予約（ウブド、海アクティビティ）</li>
+              <li>物理SIM or eSIM / ローミング手配</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Share URL: このHTMLを開けば、友人にそのまま旅行プランを共有できます。
+  </footer>
+</body>
+</html>
